@@ -3,8 +3,8 @@
   const esc = s => String(s ?? "").replace(/[&<>"']/g, c =>
     ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
-  // Only allow http(s) or relative links in href.
-  const safeUrl = u => /^(https?:\/\/|\.{0,2}\/|[\w-]+(\.html)?$)/i.test(u || "") ? esc(u) : "#";
+  // Only allow http(s) links or relative paths (no "javascript:" etc.).
+  const safeUrl = u => /^(https?:\/\/|[\w.\/-]+$)/i.test(u || "") ? esc(u) : "#";
 
   const badge = a => a.status === "complete"
     ? '<span class="badge done">Complete</span>'
@@ -13,6 +13,21 @@
   const top = a => `<div class="top"><span class="num">Artifact ${esc(a.id)}</span>${badge(a)}</div>`;
 
   const viewBtn = a => a.link ? `<a class="btn" href="${safeUrl(a.link)}">View artifact</a>` : "";
+
+  // Optional: progress: { date, items: [...] }
+  const progress = a => a.progress && (a.progress.items || []).length
+    ? `<div><p class="label">Progress${a.progress.date ? ` · ${esc(a.progress.date)}` : ""}</p>
+         <ul class="ideas">${a.progress.items.map(i => `<li>${esc(i)}</li>`).join("")}</ul></div>`
+    : "";
+
+  // Optional: gallery: [{ src, caption }]. Each image links to the full-size file.
+  const gallery = a => (a.gallery || []).length
+    ? `<div><p class="label">Current state</p><div class="gallery">${a.gallery.map(g => `
+         <figure>
+           <a href="${safeUrl(g.src)}"><img src="${safeUrl(g.src)}" alt="${esc(g.caption)}" loading="lazy"></a>
+           <figcaption>${esc(g.caption)}</figcaption>
+         </figure>`).join("")}</div></div>`
+    : "";
 
   function featureCard(a) {
     return `
@@ -23,6 +38,7 @@
           <div><p class="label">What it is</p><p>${esc(a.description)}</p></div>
           <div><p class="label">Reflection</p><p>${esc(a.reflection)}</p></div>
         </div>
+        ${progress(a)}${gallery(a)}
         ${a.link ? `<div class="foot">${viewBtn(a)}</div>` : ""}
       </article>`;
   }
@@ -46,6 +62,7 @@
           <div class="stack">${desc ? `<div><p class="label">What it is</p>${desc}</div>` : ""}${ideas}</div>
           ${refl}
         </div>
+        ${progress(a)}${gallery(a)}
         ${foot}
       </article>`;
 
@@ -53,7 +70,7 @@
       <article class="card">
         ${top(a)}
         <h3>${esc(a.title)}</h3>
-        ${desc}${ideas}${refl}
+        ${desc}${ideas}${refl}${progress(a)}${gallery(a)}
         ${foot}
       </article>`;
   }

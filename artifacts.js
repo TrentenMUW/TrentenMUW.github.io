@@ -37,6 +37,23 @@ const ARTIFACTS = [
   { id: 5, title: "TERRA: Interactive Earth Archive", status: "planned", link: "https://globe-project-sigma.vercel.app/",
     description: "A partner project: an interactive globe, inspired by earth.nullschool.net, layered with current news, historical data and live feeds. A timeline slider sets the globe to any point in history, and clicking a place opens an AI chat about what happened there at that time.",
     reflection: "My part of TERRA has been research and bringing in features. From earth.nullschool.net, the wind-map globe that inspired the project, I took the 3D approach it uses to display things like wind direction and country borders; I had Claude take the code straight from nullschool's project and adapt it from there. From Decision Desk HQ, I took the highlighting and the info panel: the region taking up the most space on screen stays in focus while all other regions are dimmed. Google's solutions for showing lots of information on a large canvas were helpful for ideas, but not totally applicable, because their scale is just too large for us. Learning what it means to do 3D was confusing at first, and I had to slow down just to understand what it even means to make something \"3D\". I tried to hack 2D into 3D and learned that I was just... making 3D again. We've also realized that some data is much harder to aggregate and display, especially older data, like weather patterns or traffic data from before the 1800s if we want users to go that far back in time.",
+    progress: {
+      date: "Nov 29, 2026",
+      items: [
+        "Moved the globe from d3 and a 2D canvas to three.js on the GPU, keeping the nullschool-style look and still with no build step.",
+        "Added a live weather page with 16 layers (wind at several heights, temperature, moisture, pressure, NASA true colour and observed rain), a 16-day forecast slider, animated wind particles, and hover/click readouts. The data comes straight from NOAA and NASA in the browser, at no cost.",
+        "In review: 9,124 real earthquakes, eruptions and tsunamis from NOAA NCEI (4360 BCE to today), shown on the globe by date. The chat can now answer questions like \"deadliest earthquakes in Japan\" using rules, with no AI model yet.",
+        "Next: test on phones and other browsers, pick a free approach for the AI chat, and replace the sample stats in the side panels."
+      ]
+    },
+    gallery: [
+      { src: "images/terra/globe.jpg", caption: "The Explore globe, now rendered with three.js" },
+      { src: "images/terra/hover-outline.jpg", caption: "Zoomed in: hovered country outlined, with a click readout" },
+      { src: "images/terra/weather-readout.jpg", caption: "Weather page: live surface wind with a pinned readout" },
+      { src: "images/terra/wind-particles.png", caption: "Animated wind particles over the North Atlantic" },
+      { src: "images/terra/nasa-true-colour.jpg", caption: "NASA true-colour daily imagery layer" },
+      { src: "images/terra/events-krakatau-1883.jpg", caption: "Event markers with the timeline set to Krakatau, 1883 (in review)" }
+    ],
     ideas: [
       "Data layers for weather and geology, ocean currents and depth, population, major events, famous people, contested borders, flights and shipping.",
       "Animated pathways for specific events, like the spice trade.",

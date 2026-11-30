@@ -8,3 +8,8 @@ A small static portfolio for TCSS 490 (Generative AI and Software Development, A
 2. Find the artifact's object.
 3. Set `status: "complete"` and fill in `link`, `description`, and `reflection`.
 4. Commit and push. The site updates in about a minute.
+
+### Optional card fields
+
+- `progress: { date: "Nov 29, 2026", items: ["...", "..."] }` shows a dated "Progress" list.
+- `gallery: [{ src: "images/<project>/shot.jpg", caption: "..." }]` shows screenshots; put the image files in `images/<project>/`. Each thumbnail links to the full-size image.
