@@ -11,5 +11,6 @@ A small static portfolio for TCSS 490 (Generative AI and Software Development, A
 
 ### Optional card fields
 
-- `progress: { date: "Nov 29, 2026", items: ["...", "..."] }` shows a dated "Progress" list.
+- `progress: { date: "Nov 29, 2026", items: ["...", "..."] }` shows a dated "Update" list.
+- `reflection` can also be a list of dated entries, `[{ date: "Nov 24, 2026", text: "..." }, ...]`, each shown under its own "Reflection · date" label.
 - `gallery: [{ src: "images/<project>/shot.jpg", caption: "..." }]` shows screenshots; put the image files in `images/<project>/`. Each thumbnail links to the full-size image.

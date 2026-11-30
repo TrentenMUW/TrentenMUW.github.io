@@ -14,9 +14,16 @@
 
   const viewBtn = a => a.link ? `<a class="btn" href="${safeUrl(a.link)}">View artifact</a>` : "";
 
-  // Optional: progress: { date, items: [...] }
+  // reflection is a string, or a list of dated entries: [{ date, text }]
+  const dated = (label, date) => `<p class="label">${label}${date ? ` · ${esc(date)}` : ""}</p>`;
+  const reflection = a => !a.reflection ? ""
+    : Array.isArray(a.reflection)
+      ? `<div class="stack">${a.reflection.map(r => `<div>${dated("Reflection", r.date)}<p>${esc(r.text)}</p></div>`).join("")}</div>`
+      : `<div>${dated("Reflection")}<p>${esc(a.reflection)}</p></div>`;
+
+  // Optional: progress: { date, items: [...] }, shown as a dated "Update"
   const progress = a => a.progress && (a.progress.items || []).length
-    ? `<div><p class="label">Progress${a.progress.date ? ` · ${esc(a.progress.date)}` : ""}</p>
+    ? `<div>${dated("Update", a.progress.date)}
          <ul class="ideas">${a.progress.items.map(i => `<li>${esc(i)}</li>`).join("")}</ul></div>`
     : "";
 
@@ -36,7 +43,7 @@
         <h3>${esc(a.title)}</h3>
         <div class="cols">
           <div><p class="label">What it is</p><p>${esc(a.description)}</p></div>
-          <div><p class="label">Reflection</p><p>${esc(a.reflection)}</p></div>
+          ${reflection(a)}
         </div>
         ${progress(a)}${gallery(a)}
         ${a.link ? `<div class="foot">${viewBtn(a)}</div>` : ""}
@@ -48,7 +55,7 @@
       ? `<div><p class="label">Ideas</p><ul class="ideas">${a.ideas.map(i => `<li>${esc(i)}</li>`).join("")}</ul></div>`
       : "";
     const desc = a.description ? `<p>${esc(a.description)}</p>` : "";
-    const refl = a.reflection ? `<div><p class="label">Reflection</p><p>${esc(a.reflection)}</p></div>` : "";
+    const refl = reflection(a);
     const foot = (a.link || a.reflection)
       ? (a.link ? `<div class="foot">${viewBtn(a)}</div>` : "")
       : '<div class="foot"><span class="slot">Link and reflection added when finished</span></div>';
