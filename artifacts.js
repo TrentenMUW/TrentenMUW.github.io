@@ -40,22 +40,45 @@ const ARTIFACTS = [
       { date: "Nov 24, 2026", text: "My part of TERRA has been research and bringing in features. From earth.nullschool.net, the wind-map globe that inspired the project, I took the 3D approach it uses to display things like wind direction and country borders; I had Claude take the code straight from nullschool's project and adapt it from there. From Decision Desk HQ, I took the highlighting and the info panel: the region taking up the most space on screen stays in focus while all other regions are dimmed. Google's solutions for showing lots of information on a large canvas were helpful for ideas, but not totally applicable, because their scale is just too large for us. Learning what it means to do 3D was confusing at first, and I had to slow down just to understand what it even means to make something \"3D\". I tried to hack 2D into 3D and learned that I was just... making 3D again. We've also realized that some data is much harder to aggregate and display, especially older data, like weather patterns or traffic data from before the 1800s if we want users to go that far back in time." },
       { date: "Nov 29, 2026", text: "At this point I'm a bit concerned about my own pace of learning, and about how much it slows the project down to bring things back down to my level so I can understand them. I've also seen absolutely absurd projects out in the wild, and I can't help but feel that I'm not even beginning to scratch the surface of what I could be doing with AI. I've since learned there's a term for part of that feeling, \"capability overhang\": the gap between what AI can already do and what people are actually using it for." }
     ],
-    progress: {
-      date: "Nov 29, 2026",
-      items: [
-        "Moved the globe from d3 and a 2D canvas to three.js on the GPU, keeping the nullschool-style look and still with no build step.",
-        "Added a live weather page with 16 layers (wind at several heights, temperature, moisture, pressure, NASA true colour and observed rain), a 16-day forecast slider, animated wind particles, and hover/click readouts. The data comes straight from NOAA and NASA in the browser, at no cost.",
-        "In review: 9,124 real earthquakes, eruptions and tsunamis from NOAA NCEI (4360 BCE to today), shown on the globe by date. The chat can now answer questions like \"deadliest earthquakes in Japan\" using rules, with no AI model yet.",
-        "Next: test on phones and other browsers, pick a free approach for the AI chat, and replace the sample stats in the side panels."
-      ]
-    },
-    gallery: [
-      { src: "images/terra/globe.jpg", caption: "The Explore globe, now rendered with three.js" },
-      { src: "images/terra/hover-outline.jpg", caption: "Zoomed in: hovered country outlined, with a click readout" },
-      { src: "images/terra/weather-readout.jpg", caption: "Weather page: live surface wind with a pinned readout" },
-      { src: "images/terra/wind-particles.png", caption: "Animated wind particles over the North Atlantic" },
-      { src: "images/terra/nasa-true-colour.jpg", caption: "NASA true-colour daily imagery layer" },
-      { src: "images/terra/events-krakatau-1883.jpg", caption: "Event markers with the timeline set to Krakatau, 1883 (in review)" }
+    // Updates, newest first. Each can have its own screenshots.
+    progress: [
+      {
+        date: "Dec 6, 2026",
+        items: [
+          "My partner added a real AI chat on Groq's free tier. It now looks up NOAA's 9,124 disaster records itself, so every date, magnitude and death toll comes from the data, and it lists the records it used. We also fixed a security issue where the AI's replies were inserted into the page as raw HTML.",
+          "Checked that the globe shows data correctly: decoded NOAA weather matched real readings at 47 airports (typically within 2.2 °C and 1.8 m/s of wind), and 12 famous events sit within 11 km of their published locations. The check also caught that the Explore page's wind was still fake placeholder data.",
+          "The Explore globe now shows real NOAA wind, from 2021 up to 16 days ahead, and hides it rather than making it up outside that range. The page opens on today's date.",
+          "Both pages now work on phones, tablets and in landscape: a floating chat button, a collapsible layer menu and pinch-to-zoom.",
+          "A calmer Explore page: removed decorative animations, a button that did nothing, and all sample data. Every number on the page now comes from a real source.",
+          "In review: the Titanic's 1912 voyage, built from the US and British inquiries, published track reconstructions and the wreck survey. Every point is labelled recorded, reconstructed or approximate, and links to its sources.",
+          "Next: merge the Titanic layer, test on a real phone and in Safari and Firefox, and add more well-documented voyages."
+        ],
+        gallery: [
+          { src: "images/terra/dec6-explore-today.jpg", caption: "The calmer Explore page: real wind and NOAA events, no sample data" },
+          { src: "images/terra/dec6-phone-explore.jpg", caption: "Explore on a phone after the mobile fixes" },
+          { src: "images/terra/dec6-phone-chat.jpg", caption: "The AI chat on a phone, answering from NOAA's records" },
+          { src: "images/terra/dec6-titanic-route.jpg", caption: "The Titanic's route on 14 April 1912 (in review)" },
+          { src: "images/terra/dec6-titanic-collision.jpg", caption: "Collision card, with its certainty label and sources (in review)" },
+          { src: "images/terra/dec6-titanic-wreck.jpg", caption: "The wreck site at 40× zoom (in review)" }
+        ]
+      },
+      {
+        date: "Nov 29, 2026",
+        items: [
+          "Moved the globe from d3 and a 2D canvas to three.js on the GPU, keeping the nullschool-style look and still with no build step.",
+          "Added a live weather page with 16 layers (wind at several heights, temperature, moisture, pressure, NASA true colour and observed rain), a 16-day forecast slider, animated wind particles, and hover/click readouts. The data comes straight from NOAA and NASA in the browser, at no cost.",
+          "In review: 9,124 real earthquakes, eruptions and tsunamis from NOAA NCEI (4360 BCE to today), shown on the globe by date. The chat can now answer questions like \"deadliest earthquakes in Japan\" using rules, with no AI model yet.",
+          "Next: test on phones and other browsers, pick a free approach for the AI chat, and replace the sample stats in the side panels."
+        ],
+        gallery: [
+          { src: "images/terra/globe.jpg", caption: "The Explore globe, now rendered with three.js" },
+          { src: "images/terra/hover-outline.jpg", caption: "Zoomed in: hovered country outlined, with a click readout" },
+          { src: "images/terra/weather-readout.jpg", caption: "Weather page: live surface wind with a pinned readout" },
+          { src: "images/terra/wind-particles.png", caption: "Animated wind particles over the North Atlantic" },
+          { src: "images/terra/nasa-true-colour.jpg", caption: "NASA true-colour daily imagery layer" },
+          { src: "images/terra/events-krakatau-1883.jpg", caption: "Event markers with the timeline set to Krakatau, 1883 (in review)" }
+        ]
+      }
     ],
     ideas: [
       "Data layers for weather and geology, ocean currents and depth, population, major events, famous people, contested borders, flights and shipping.",

@@ -21,19 +21,26 @@
       ? `<div class="stack">${a.reflection.map(r => `<div>${dated("Reflection", r.date)}<p>${esc(r.text)}</p></div>`).join("")}</div>`
       : `<div>${dated("Reflection")}<p>${esc(a.reflection)}</p></div>`;
 
-  // Optional: progress: { date, items: [...] }, shown as a dated "Update"
-  const progress = a => a.progress && (a.progress.items || []).length
-    ? `<div>${dated("Update", a.progress.date)}
-         <ul class="ideas">${a.progress.items.map(i => `<li>${esc(i)}</li>`).join("")}</ul></div>`
-    : "";
-
-  // Optional: gallery: [{ src, caption }]. Each image links to the full-size file.
-  const gallery = a => (a.gallery || []).length
-    ? `<div><p class="label">Current state</p><div class="gallery">${a.gallery.map(g => `
+  // Screenshot grid: [{ src, caption }]. Each image links to the full-size file.
+  const shots = list => (list || []).length
+    ? `<div class="gallery">${list.map(g => `
          <figure>
            <a href="${safeUrl(g.src)}"><img src="${safeUrl(g.src)}" alt="${esc(g.caption)}" loading="lazy"></a>
            <figcaption>${esc(g.caption)}</figcaption>
-         </figure>`).join("")}</div></div>`
+         </figure>`).join("")}</div>`
+    : "";
+
+  // Optional: progress is one update { date, items, gallery } or a list of them (newest first),
+  // each shown as a dated "Update" with its own screenshots.
+  const progress = a => [].concat(a.progress || [])
+    .filter(u => (u.items || []).length)
+    .map(u => `<div class="update">${dated("Update", u.date)}
+         <ul class="ideas">${u.items.map(i => `<li>${esc(i)}</li>`).join("")}</ul>${shots(u.gallery)}</div>`)
+    .join("");
+
+  // Optional: gallery: [{ src, caption }] for the card as a whole.
+  const gallery = a => (a.gallery || []).length
+    ? `<div>${dated("Current state")}${shots(a.gallery)}</div>`
     : "";
 
   function featureCard(a) {
