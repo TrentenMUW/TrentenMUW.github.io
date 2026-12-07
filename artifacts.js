@@ -46,10 +46,10 @@ const ARTIFACTS = [
         date: "Dec 6, 2026",
         items: [
           "My partner added a real AI chat on Groq's free tier. It now looks up NOAA's 9,124 disaster records itself, so every date, magnitude and death toll comes from the data, and it lists the records it used. We also fixed a security issue where the AI's replies were inserted into the page as raw HTML.",
-          "Checked that the globe shows data correctly: decoded NOAA weather matched real readings at 47 airports (typically within 2.2 °C and 1.8 m/s of wind), and 12 famous events sit within 11 km of their published locations. The check also caught that the Explore page's wind was still fake placeholder data.",
-          "The Explore globe now shows real NOAA wind, from 2021 up to 16 days ahead, and hides it rather than making it up outside that range. The page opens on today's date.",
+          "My work: I checked that the globe shows data correctly. Decoded NOAA weather matched real readings at 47 airports (typically within 2.2 °C and 1.8 m/s of wind), and 12 famous events sit within 11 km of their published locations. The check also caught that the Explore page's wind was still fake placeholder data.",
+          "My work: I switched the Explore globe to real NOAA wind, from 2021 up to 16 days ahead, hidden rather than made up outside that range. The page now opens on today's date.",
           "Both pages now work on phones, tablets and in landscape: a floating chat button, a collapsible layer menu and pinch-to-zoom.",
-          "A calmer Explore page: removed decorative animations, a button that did nothing, and all sample data. Every number on the page now comes from a real source.",
+          "A calmer Explore page: removed decorative animations, a button that did nothing, and all sample data. Every number on the page now comes from a real source. I worked on some of these UI updates.",
           "In review: the Titanic's 1912 voyage, built from the US and British inquiries, published track reconstructions and the wreck survey. Every point is labelled recorded, reconstructed or approximate, and links to its sources.",
           "Next: merge the Titanic layer, test on a real phone and in Safari and Firefox, and add more well-documented voyages."
         ],
