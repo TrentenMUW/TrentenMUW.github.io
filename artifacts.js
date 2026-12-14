@@ -43,6 +43,25 @@ const ARTIFACTS = [
     // Updates, newest first. Each can have its own screenshots.
     progress: [
       {
+        date: "Dec 13, 2026",
+        items: [
+          "My partner added a live Flights page (aircraft positions from the free adsb.fi feed), fold-away panels, a RANDOM DATE button, and famous trade routes (the Silk Road, the Indian Ocean spice trade and the Trans-Saharan routes) that are drawn on the globe when you ask the AI about them.",
+          "Fixed the Flights page: it asked for map tiles faster than the feed allows, so most requests were refused. It now paces its requests and opens over Europe instead of an empty sky. A live check showed 328 aircraft.",
+          "Trade routes now also appear whenever the timeline is inside their years, and they're listed under \"Near this date\".",
+          "Small-screen fixes for the Flights page and the RANDOM DATE button, and a refresh of NOAA's event data (no new events, 6 corrected records).",
+          "The Titanic voyage from the last update is merged and live.",
+          "Added Shackleton's Endurance voyage (1914–16): 63 positions from Shackleton's book South, Worsley's log and the 2022 report on the wreck. Where no positions survive, the line is faint and dashed, and where sources disagree, both are shown.",
+          "In review: the chat answers Titanic and Endurance questions straight from the voyage data, without sending them to the AI model, so it can't make up positions.",
+          "Next: merge the voyage chat, then test on a real phone and in Safari and Firefox."
+        ],
+        gallery: [
+          { src: "images/terra/dec13-endurance-route.jpg", caption: "The Endurance's drift track and boat journeys, 21 November 1915" },
+          { src: "images/terra/dec13-endurance-sinking.jpg", caption: "Sinking card with Worsley's logged position and its sources" },
+          { src: "images/terra/dec13-endurance-wreck-phone.jpg", caption: "The Endurance wreck card on a phone" },
+          { src: "images/terra/dec13-voyage-chat-phone.jpg", caption: "The chat answering a voyage question from the data, on a phone (in review)" }
+        ]
+      },
+      {
         date: "Dec 6, 2026",
         items: [
           "My partner added a real AI chat on Groq's free tier. It now looks up NOAA's 9,124 disaster records itself, so every date, magnitude and death toll comes from the data, and it lists the records it used. We also fixed a security issue where the AI's replies were inserted into the page as raw HTML.",
