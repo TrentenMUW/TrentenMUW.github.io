@@ -14,3 +14,4 @@ A small static portfolio for TCSS 490 (Generative AI and Software Development, A
 - `progress: { date: "Nov 29, 2026", items: ["...", "..."], gallery: [...] }` shows a dated "Update" list with optional screenshots. For several updates, use a list of these, newest first.
 - `reflection` can also be a list of dated entries, `[{ date: "Nov 24, 2026", text: "..." }, ...]`, each shown under its own "Reflection · date" label.
 - `gallery: [{ src: "images/<project>/shot.jpg", caption: "..." }]` shows screenshots; put the image files in `images/<project>/`. Each thumbnail links to the full-size image.
+- `video: { date: "Dec 16, 2026", src: "videos/<file>.mp4", caption: "..." }` shows a dated "Demo" video player above the updates; put the file in `videos/` (GitHub rejects files over 100 MB).

@@ -38,6 +38,14 @@
          <ul class="ideas">${u.items.map(i => `<li>${esc(i)}</li>`).join("")}</ul>${shots(u.gallery)}</div>`)
     .join("");
 
+  // Optional: video: { date, src, caption } — a demo clip, shown above the updates.
+  const video = a => a.video && a.video.src
+    ? `<div class="demo">${dated("Demo", a.video.date)}
+         <video controls preload="metadata" playsinline src="${safeUrl(a.video.src)}">
+           <a href="${safeUrl(a.video.src)}">Download the demo video</a>
+         </video>${a.video.caption ? `<p class="caption">${esc(a.video.caption)}</p>` : ""}</div>`
+    : "";
+
   // Optional: gallery: [{ src, caption }] for the card as a whole.
   const gallery = a => (a.gallery || []).length
     ? `<div>${dated("Current state")}${shots(a.gallery)}</div>`
@@ -52,7 +60,7 @@
           <div><p class="label">What it is</p><p>${esc(a.description)}</p></div>
           ${reflection(a)}
         </div>
-        ${progress(a)}${gallery(a)}
+        ${video(a)}${progress(a)}${gallery(a)}
         ${a.link ? `<div class="foot">${viewBtn(a)}</div>` : ""}
       </article>`;
   }
@@ -76,7 +84,7 @@
           <div class="stack">${desc ? `<div><p class="label">What it is</p>${desc}</div>` : ""}${ideas}</div>
           ${refl}
         </div>
-        ${progress(a)}${gallery(a)}
+        ${video(a)}${progress(a)}${gallery(a)}
         ${foot}
       </article>`;
 
@@ -84,7 +92,7 @@
       <article class="card">
         ${top(a)}
         <h3>${esc(a.title)}</h3>
-        ${desc}${ideas}${refl}${progress(a)}${gallery(a)}
+        ${desc}${ideas}${refl}${video(a)}${progress(a)}${gallery(a)}
         ${foot}
       </article>`;
   }
