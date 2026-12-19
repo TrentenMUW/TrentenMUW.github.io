@@ -25,7 +25,7 @@ const ARTIFACTS = [
     status: "complete",
     link: "https://trentenmuw.github.io/PowerAtlas/",
     description: "An evidence-first map of documented connections among U.S. public figures: national officials, the Supreme Court and Federal Reserve, governors, the richest Americans and the CEOs of the largest companies. Every connection opens to the sources behind it, a path finder shows how any two people are linked, and an Ask tab lets Claude answer questions using only the dataset. Built with React and TypeScript, it also installs as an offline app. The current data (251 people, 796 relationships) is a test release that still needs human review.",
-    reflection: "",
+    reflection: "This was a very prickly topic to build on, because pretty quickly the Epstein factor became the primary connector between a lot of government nodes. That wasn't really my intention, so it was weird to debate including it. Having Claude collect the data was very convenient for a proof of concept, and it made it very obvious that this is something only a human could do for real: there is 10x more context than an AI could scrape together to really have the whole picture. It dawned on me very quickly how difficult it would be to add data to this project, because each addition requires checking a large amount of the existing data, so the task grows very fast. I did carry over what I learned from Continuum and TERRA, like writing the full spec before starting. Would I use it to look up who met with whom? I would spend a week filling out Power Atlas first, but if it was in that data-ready state today, then yes, absolutely.",
     ideas: []
   },
   {
