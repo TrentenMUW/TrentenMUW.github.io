@@ -19,12 +19,15 @@ const ARTIFACTS = [
     reflection: "The biggest lesson for me in this project was the value of front loading my design specifications. It was very obvious to me as soon as I started, and I even remember learning in previous classes that starting work before having a completely finished specifications document is bad practice, but I still needed the reminder. I also feel that I got almost too much help from AI in design choices, and would actually like to make a point of sitting down to face those boring decisions myself, or else lose some part of myself to the automation.",
     ideas: []
   },
-  { id: 3, title: "Tracking People in Power", status: "planned", link: "", description: "", reflection: "",
-    ideas: [
-      "A live tracker of people in power and their stated intentions and stances.",
-      "I spend too much time looking up who said what and when, and who met with whom. An AI could scrape and interpret that as well as I can, so why not build something that does?",
-      "It's a prickly topic to build on, so I may not prioritize it."
-    ] },
+  {
+    id: 3,
+    title: "Power Atlas",
+    status: "complete",
+    link: "https://trentenmuw.github.io/PowerAtlas/",
+    description: "An evidence-first map of documented connections among U.S. public figures: national officials, the Supreme Court and Federal Reserve, governors, the richest Americans and the CEOs of the largest companies. Every connection opens to the sources behind it, a path finder shows how any two people are linked, and an Ask tab lets Claude answer questions using only the dataset. Built with React and TypeScript, it also installs as an offline app. The current data (251 people, 796 relationships) is a test release that still needs human review.",
+    reflection: "",
+    ideas: []
+  },
   {
     id: 4,
     title: "Scrawdle",

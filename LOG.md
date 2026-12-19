@@ -59,3 +59,6 @@
 
 ## Dec 16, 2026: TERRA final update (Claude Code)
 - Asked Claude to make a final update to the Artifact 5 card with my demo video → it copied `terra-demo.mp4` (74 MB) into `videos/`, added a "Demo · Dec 16" video player above the updates (a new optional `video` card field, documented in the README), and marked TERRA complete so it shows as a purple full-width card like the other finished artifacts. Footer date updated to Dec 16, 2026.
+
+## Dec 18, 2026: Mark Artifact 3 (Power Atlas) complete (Claude Code)
+- Told Claude Artifact 3 is finished → card 3 is renamed from "Tracking People in Power" to "Power Atlas", marked complete, and links to https://trentenmuw.github.io/PowerAtlas/. Claude drafted the "What it is" description from the PowerAtlas repo (README and data manifest), including a note that the current data is a test release still awaiting human review. The old idea bullets were removed (still in git history). The reflection is left blank for me to write. Footer date updated to Dec 18, 2026.
